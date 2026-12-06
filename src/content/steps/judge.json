@@ -1,0 +1,5 @@
+{
+  "title": "Judge",
+  "body": "Arbiter checks the real artifact against the written spec and returns only pass or fail.",
+  "order": 2
+}

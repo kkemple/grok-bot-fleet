@@ -1,0 +1,6 @@
+{
+  "title": "Arbiter gate",
+  "body": "Coding bots on the gate send PRs and finished code to arbiter before Kurt sees them. A fail counts as already approved: the owning bot fixes, pushes, and resubmits, and stops only when arbiter flags a spec gap for Kurt. On a pass, arbiter brings the work to Kurt. The owning bot does not announce it. Non-coding bots are not on this gate.",
+  "order": 1,
+  "showGate": true
+}

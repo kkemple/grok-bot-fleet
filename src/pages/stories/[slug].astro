@@ -1,0 +1,84 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { loadBoard, requireArtifact } from '../../lib/load';
+import { lead, type StoryBlock } from '../../lib/fleet';
+
+export async function getStaticPaths() {
+  const { stories } = await loadBoard();
+  return stories.map((story) => ({
+    params: { slug: story.id },
+    props: { story },
+  }));
+}
+
+interface Props {
+  story: CollectionEntry<'stories'>;
+}
+
+const { story } = Astro.props;
+if (!story) throw new Error('story missing');
+const { stories, artifacts } = await loadBoard();
+const related = story.data.related
+  ? stories.find((item) => item.id === story.data.related)
+  : undefined;
+if (story.data.related && !related) throw new Error(`missing story ${story.data.related}`);
+const links = story.data.links.map((id) => requireArtifact(artifacts, id));
+const blocks = story.data.blocks as readonly StoryBlock[];
+if (lead(blocks).trim() === '') throw new Error(`empty story ${story.id}`);
+---
+
+<Base title={story.data.title} description={story.data.kicker} current="stories">
+  <article class="wrap story">
+    <p class="index">{story.data.kicker}</p>
+    <h1>{story.data.title}</h1>
+    <p class="when">
+      {
+        story.data.datetime ? (
+          <time datetime={story.data.datetime}>{story.data.when}</time>
+        ) : (
+          <time>{story.data.when}</time>
+        )
+      }
+    </p>
+    {
+      blocks.map((block) =>
+        block.type === 'p' ? (
+          <p>{block.text}</p>
+        ) : block.type === 'quote' ? (
+          <blockquote>
+            <p>{block.text}</p>
+          </blockquote>
+        ) : (
+          <>
+            <h2>{block.label}</h2>
+            <ul>
+              {block.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </>
+        ),
+      )
+    }
+    {
+      links.length > 0 && (
+        <ul>
+          {links.map((link) => (
+            <li>
+              <a href={link.data.href}>{link.data.label}</a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    {
+      related && (
+        <p>
+          Related: <a href={`/stories/${related.id}`}>{related.data.title}</a>
+        </p>
+      )
+    }
+    <p><a href="/#stories">All stories</a></p>
+  </article>
+</Base>

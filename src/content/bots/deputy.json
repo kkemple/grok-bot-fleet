@@ -1,0 +1,14 @@
+{
+  "name": "deputy",
+  "role": "staff",
+  "job": "On-demand general helper and relay. Does not run a briefing.",
+  "never": [
+    "Sends, posts, or spends as Kurt.",
+    "Changes another bot's profile or routines."
+  ],
+  "wake": "On demand only.",
+  "gate": "none",
+  "gateNote": "none",
+  "dispatch": false,
+  "order": 2
+}

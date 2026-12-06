@@ -1,0 +1,6 @@
+{
+  "title": "Shared skills",
+  "body": "The bots share a skill library. A bot loads a skill when the work calls for it. Not every skill is public.",
+  "artifact": "skills",
+  "order": 7
+}

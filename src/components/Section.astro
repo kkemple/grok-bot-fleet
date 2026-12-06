@@ -1,0 +1,19 @@
+---
+interface Props {
+  n: number;
+  title: string;
+  id: string;
+}
+
+const { n, title, id } = Astro.props;
+const index = String(n).padStart(2, '0');
+const titleId = `${id}-title`;
+---
+
+<section class="section" id={id} aria-labelledby={titleId}>
+  <div class="wrap">
+    <p class="index">{index}</p>
+    <h2 id={titleId}>{title}</h2>
+    <slot />
+  </div>
+</section>

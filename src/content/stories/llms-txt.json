@@ -1,0 +1,40 @@
+{
+  "title": "llms.txt stopped drifting",
+  "kicker": "The hand-written file became a build",
+  "when": "December 2026",
+  "datetime": "2026-12",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Samwise's morning gardening pass on kurtiskemple.com found stale facts in the hand-written llms.txt."
+    },
+    {
+      "type": "p",
+      "text": "He turned them into CI checks that block a merge."
+    },
+    {
+      "type": "list",
+      "label": "Checks",
+      "items": ["book-availability", "homepage-sections", "site-origin"]
+    },
+    {
+      "type": "p",
+      "text": "Later that day Kurt asked deputy to look at the live llms.txt. It had drifted further: an old job title, and two live posts missing."
+    },
+    {
+      "type": "quote",
+      "text": "Send to Astro please."
+    },
+    {
+      "type": "p",
+      "text": "Astro opened a PR that generates llms.txt and llms-full.txt from the same posts and bio data the site uses. A check fails if a published post is missing."
+    },
+    {
+      "type": "p",
+      "text": "Arbiter failed the first version. Kurt made the call on scope. Arbiter passed the exact commit. Astro merged. It went live covering all 38 posts."
+    }
+  ],
+  "links": ["llms-pr", "llms-txt"],
+  "related": "ai-noai",
+  "order": 2
+}

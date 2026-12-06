@@ -8,6 +8,8 @@ export const root = fileURLToPath(new URL('..', import.meta.url));
 export const dist = join(root, 'dist');
 export const DIGESTS = loadDigests(join(root, 'checks/privacy-digests.txt'));
 
+export const PROBE_TERMS = ['zz-canary-term'];
+
 export const ALLOW = [
   'https://github.com/kkemple/pacific-to-atlantic',
   'https://pacific-to-atlantic.netlify.app',

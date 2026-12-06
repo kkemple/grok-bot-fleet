@@ -2,26 +2,11 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadDigests, privateHits } from './repo-privacy.mjs';
 
 export const root = fileURLToPath(new URL('..', import.meta.url));
 export const dist = join(root, 'dist');
-
-export const BANNED = [
-  'robinhood',
-  'constraint-trading-lab',
-  'constraint-trading',
-  'plaid',
-  'vault',
-  'webhook',
-  'build hook',
-  'incarcerated',
-  'prison',
-  'sentry',
-  'salesforce',
-  'credit score',
-  'balance',
-  'tickers',
-];
+export const DIGESTS = loadDigests(join(root, 'checks/privacy-digests.txt'));
 
 export const ALLOW = [
   'https://github.com/kkemple/pacific-to-atlantic',
@@ -67,10 +52,7 @@ export function privacyHits(raw) {
     '',
   );
   if (/netlify\.app/i.test(netlifyScope)) hits.push('netlify.app');
-  const lower = raw.toLowerCase();
-  for (const term of BANNED) {
-    if (lower.includes(term)) hits.push(term);
-  }
+  if (privateHits(raw, DIGESTS).length > 0) hits.push('private-term');
   if (/\b(?:bc-)?[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/i.test(raw)) {
     hits.push('agent-id');
   }

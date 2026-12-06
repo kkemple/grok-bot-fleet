@@ -1,13 +1,16 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { BANNED, decode, privacyHits, readPages } from '../checks/html.mjs';
+import { DIGESTS, decode, privacyHits, readPages } from '../checks/html.mjs';
+import { sha256 } from '../checks/repo-privacy.mjs';
 
-test('banned terms are detected in isolation', () => {
-  assert.ok(BANNED.length > 0, 'ban list is empty');
-  for (const term of BANNED) {
-    const hits = privacyHits(`note ${term} here`);
-    assert.ok(hits.includes(term), term);
-  }
+const PROBE = 'zz-' + 'canary-' + 'term';
+
+test('private terms are detected by digest', () => {
+  assert.ok(DIGESTS.has(sha256(PROBE)), 'probe digest missing');
+  assert.ok(privacyHits(`note ${PROBE} here`).includes('private-term'));
+  assert.ok(privacyHits(`<a href="/${PROBE}">x</a>`).includes('private-term'));
+  assert.ok(privacyHits(`NOTE ${PROBE.toUpperCase()} HERE`).includes('private-term'));
+  assert.deepEqual(privacyHits('a plain public sentence'), []);
 });
 
 test('password-gated is the only password exception', () => {

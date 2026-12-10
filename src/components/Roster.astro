@@ -1,0 +1,53 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { botsInRole } from '../lib/fleet';
+
+interface Props {
+  bots: CollectionEntry<'bots'>[];
+  roles: CollectionEntry<'roles'>[];
+}
+
+const { bots, roles } = Astro.props;
+---
+
+{
+  roles.map((role) => {
+    const group = botsInRole(bots, role.id);
+    if (group.length === 0) throw new Error(`empty role ${role.id}`);
+    return (
+      <div class="role">
+        <h3 id={`role-${role.id}`}>{role.data.title}</h3>
+        <p>{role.data.summary}</p>
+        <ul class="cards">
+          {group.map((bot) => (
+            <li>
+              <article class="card" id={bot.id} aria-labelledby={`${bot.id}-name`}>
+                <p class="index">{role.data.short}</p>
+                {bot.data.gate === 'arbiter' && <p class="flag">Arbiter gate</p>}
+                {bot.data.gateNote === 'explicit' && <p class="flag open">Not gated</p>}
+                <h4 id={`${bot.id}-name`}>{bot.data.name}</h4>
+                <p>{bot.data.job}</p>
+                <dl class="meta">
+                  <div>
+                    <dt>Never</dt>
+                    <dd>
+                      <ul class="never">
+                        {bot.data.never.map((item) => (
+                          <li>{item}</li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Wake</dt>
+                    <dd>{bot.data.wake}</dd>
+                  </div>
+                </dl>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  })
+}

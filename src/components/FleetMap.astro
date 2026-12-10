@@ -1,0 +1,161 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { plotCaption, selectPlot } from '../lib/fleet';
+
+interface Props {
+  bots: CollectionEntry<'bots'>[];
+  roles: CollectionEntry<'roles'>[];
+  site: CollectionEntry<'site'>;
+}
+
+const { bots, roles, site } = Astro.props;
+const plot = selectPlot(bots, roles);
+
+function roleShort(roleId: string): string {
+  const role = roles.find((item) => item.id === roleId);
+  if (!role) throw new Error(`missing role ${roleId}`);
+  return role.data.short;
+}
+
+const vbW = 360;
+const boxW = 196;
+const boxH = 52;
+const boxX = 128;
+const midX = boxX + boxW / 2;
+const failX = 22;
+const arrow = 28;
+const stackGap = 8;
+
+let cursor = 16;
+const dispatchY = cursor;
+cursor += boxH + arrow;
+const builderNodes = plot.gated.map((bot) => {
+  const node = {
+    id: bot.id,
+    name: bot.data.name,
+    kicker: roleShort(bot.data.role),
+    y: cursor,
+  };
+  cursor += boxH + stackGap;
+  return node;
+});
+const firstBuilder = builderNodes[0];
+if (!firstBuilder) throw new Error('plot builders');
+cursor -= stackGap;
+cursor += arrow;
+const judgeY = cursor;
+cursor += boxH + arrow;
+const humanY = cursor;
+cursor += boxH + 18;
+const openY = cursor + 12;
+cursor += 22;
+
+const excW = 148;
+const excH = 40;
+const excGap = 8;
+const rowW = plot.exceptions.length * excW + Math.max(0, plot.exceptions.length - 1) * excGap;
+const stacked = rowW > vbW - 24;
+const excStart = stacked ? 24 : Math.max(16, (vbW - rowW) / 2);
+const exceptionNodes = plot.exceptions.map((bot, index) => {
+  const node = {
+    id: bot.id,
+    name: bot.data.name,
+    x: stacked ? 24 : excStart + index * (excW + excGap),
+    y: cursor,
+    w: stacked ? vbW - 48 : excW,
+  };
+  if (stacked) cursor += excH + excGap;
+  return node;
+});
+if (!stacked) cursor += excH;
+cursor += 16;
+const vbH = cursor;
+
+const judgeMid = judgeY + boxH / 2;
+const stackTop = firstBuilder.y + boxH / 2;
+const askLabelY = dispatchY + boxH + arrow / 2;
+const passLabelY = judgeY + boxH + arrow / 2;
+const failPath = `M ${failX} ${stackTop} V ${judgeMid} H ${boxX} M ${failX} ${stackTop} H ${boxX}`;
+
+function chevronDown(x: number, y: number): string {
+  const s = 5;
+  return `M ${x - s} ${y - s} L ${x} ${y} L ${x + s} ${y - s}`;
+}
+
+function chevronRight(x: number, y: number): string {
+  const s = 5;
+  return `M ${x - s} ${y - s} L ${x} ${y} L ${x - s} ${y + s}`;
+}
+
+const caption = plotCaption({
+  dispatch: plot.dispatch.data.name,
+  gated: plot.gated.map((bot) => bot.data.name),
+  judge: plot.judge.data.name,
+  human: site.data.human,
+  exceptions: plot.exceptions.map((bot) => bot.data.name),
+  fail: site.data.fail,
+  pass: site.data.pass,
+  open: site.data.open,
+});
+---
+
+<figure class="plot">
+  <svg viewBox={`0 0 ${vbW} ${vbH}`} aria-hidden="true" focusable="false">
+    <line
+      class="flow-ask"
+      x1={midX}
+      y1={dispatchY + boxH}
+      x2={midX}
+      y2={firstBuilder.y}
+    />
+    <path class="flow-ask" d={chevronDown(midX, firstBuilder.y)} />
+    <text class="label-text" x={midX + 8} y={askLabelY} font-size="13">{site.data.ask}</text>
+
+    <rect class="box" x={boxX} y={dispatchY} width={boxW} height={boxH} />
+    <text class="kicker-text" x={boxX + 12} y={dispatchY + 18} font-size="12">{site.data.dispatchLabel}</text>
+    <text class="name-text" x={boxX + 12} y={dispatchY + 40} font-size="20">{plot.dispatch.data.name}</text>
+
+    {
+      builderNodes.map((node) => (
+        <g>
+          <rect class="box" x={boxX} y={node.y} width={boxW} height={boxH} />
+          <text class="kicker-text" x={boxX + 12} y={node.y + 18} font-size="12">
+            {node.kicker}
+          </text>
+          <text class="name-text" x={boxX + 12} y={node.y + 40} font-size="20">
+            {node.name}
+          </text>
+        </g>
+      ))
+    }
+
+    <path class="flow-fail" d={failPath} />
+    <path class="flow-fail" d={chevronRight(boxX, stackTop)} />
+    <text class="label-text" x={failX + 8} y={stackTop - 8} font-size="13">{site.data.fail}</text>
+
+    <line class="flow-pass" x1={midX} y1={judgeY + boxH} x2={midX} y2={humanY} />
+    <path class="flow-pass" d={chevronDown(midX, humanY)} />
+    <text class="label-text" x={midX + 8} y={passLabelY} font-size="13">{site.data.pass}</text>
+
+    <rect class="box" x={boxX} y={judgeY} width={boxW} height={boxH} />
+    <text class="kicker-text" x={boxX + 12} y={judgeY + 18} font-size="12">{roleShort(plot.judge.data.role)}</text>
+    <text class="name-text" x={boxX + 12} y={judgeY + 40} font-size="20">{plot.judge.data.name}</text>
+
+    <rect class="box-human" x={boxX} y={humanY} width={boxW} height={boxH} />
+    <text class="kicker-text on-signal" x={boxX + 12} y={humanY + 18} font-size="12">{site.data.humanRole}</text>
+    <text class="name-text on-signal" x={boxX + 12} y={humanY + 40} font-size="20">{site.data.human}</text>
+
+    <text class="label-text" x={vbW / 2} y={openY} text-anchor="middle" font-size="13">{site.data.open}</text>
+    {
+      exceptionNodes.map((node) => (
+        <g>
+          <rect class="box" x={node.x} y={node.y} width={node.w} height={excH} />
+          <text class="name-text" x={node.x + 12} y={node.y + 26} font-size="18">
+            {node.name}
+          </text>
+        </g>
+      ))
+    }
+  </svg>
+  <figcaption>{caption}</figcaption>
+</figure>

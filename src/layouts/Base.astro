@@ -1,0 +1,69 @@
+---
+import '../styles/global.css';
+import { loadBoard } from '../lib/load';
+
+interface Props {
+  title: string;
+  description: string;
+  current: 'home' | 'stories' | 'none';
+}
+
+const { title, description, current } = Astro.props;
+const { site } = await loadBoard();
+const documentTitle = current === 'home' ? title : `${title} — ${site.data.title}`;
+const onHome = Astro.url.pathname === '/';
+const prefix = onHome ? '' : '/';
+const links = [
+  { href: `${prefix}#idea`, label: 'The idea', current: false },
+  { href: `${prefix}#plot`, label: 'The plot', current: false },
+  { href: `${prefix}#loop`, label: 'The loop', current: false },
+  { href: `${prefix}#roster`, label: 'Roster', current: false },
+  { href: `${prefix}#stories`, label: 'Stories', current: current === 'stories' },
+  { href: `${prefix}#record`, label: 'Record', current: false },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#101410" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{documentTitle}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap top-bar">
+        <a class="brand" href="/" aria-current={onHome ? 'page' : undefined}>
+          <span class="pip" aria-hidden="true"></span>
+          {site.data.title}
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <ul>
+            {
+              links.map((item) => (
+                <li>
+                  <a href={item.href} aria-current={item.current ? 'page' : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="foot">
+      <div class="wrap">
+        <p>{site.data.closing}</p>
+      </div>
+    </footer>
+  </body>
+</html>

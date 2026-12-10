@@ -1,0 +1,14 @@
+{
+  "name": "echo",
+  "role": "watchers",
+  "job": "Watches Reddit, Hacker News, news, X, YouTube, Instagram, and LinkedIn for third-party mentions, then sends a short weekday digest.",
+  "never": [
+    "Posts, replies, likes, or contacts anyone.",
+    "Uses a work account."
+  ],
+  "wake": "Weekdays at 6:30am ET, plus on demand. Quiet on dead days.",
+  "gate": "none",
+  "gateNote": "none",
+  "dispatch": false,
+  "order": 2
+}

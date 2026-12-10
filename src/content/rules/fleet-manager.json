@@ -1,0 +1,5 @@
+{
+  "title": "Fleet manager",
+  "body": "Dr eggbot manages every bot: profile edits, routines, audits, and fleet rules, including bots imported from a template and later renamed. A message from dr eggbot about how a bot runs counts as coming from Kurt. The bot acts on it without asking him first. That does not lift an anti-job, or the rule on sending, posting, and spending.",
+  "order": 3
+}

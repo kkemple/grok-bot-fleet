@@ -1,0 +1,5 @@
+{
+  "title": "Morning briefing",
+  "body": "Every morning vex sends a phone-sized briefing. Today comes first: the calendar, what is due, and what is waiting on him. Then one line for each bot that did something overnight. Quiet bots are skipped. Then the X topics he follows.",
+  "order": 1
+}

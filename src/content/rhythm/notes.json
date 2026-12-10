@@ -1,0 +1,7 @@
+{
+  "title": "Status notes",
+  "body": "Vex reads the note each bot wrote and skips anyone who was quiet.",
+  "anchor": "status-notes",
+  "anchorLabel": "How a note is written",
+  "order": 2
+}

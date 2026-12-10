@@ -1,0 +1,26 @@
+{
+  "title": "The ai and noai tags",
+  "kicker": "One page, marked for agents or for humans",
+  "when": "Public proposal",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "A public standards proposal for two HTML elements, <ai> and <noai>, so a page can mark what is for agents and what is for humans."
+    },
+    {
+      "type": "p",
+      "text": "Parallel files, like a separate llms.txt, drift when the page changes."
+    },
+    {
+      "type": "p",
+      "text": "Steward keeps the repo moving: triage, labels, routine replies, a daily digest, and PRs it does not merge. Kurt makes the spec calls and ships the public words."
+    },
+    {
+      "type": "p",
+      "text": "The drift in the hand-written llms.txt is a live example of that problem."
+    }
+  ],
+  "links": ["rfp-repo", "rfp-explainer"],
+  "related": "llms-txt",
+  "order": 3
+}

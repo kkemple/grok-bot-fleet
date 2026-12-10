@@ -1,0 +1,167 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import FleetMap from '../components/FleetMap.astro';
+import Roster from '../components/Roster.astro';
+import { loadBoard, requireArtifact } from '../lib/load';
+import {
+  botsInRole,
+  joinList,
+  labelCase,
+  lead,
+  selectPlot,
+  type StoryBlock,
+} from '../lib/fleet';
+
+const { site, roles, bots, steps, rhythm, rules, stories, artifacts } = await loadBoard();
+const credit = requireArtifact(artifacts, site.data.creditLink);
+const plot = selectPlot(bots, roles);
+const gatedNames = joinList(plot.gated.map((bot) => bot.data.name));
+const openNames = joinList(plot.exceptions.map((bot) => bot.data.name));
+const openLabel = labelCase(site.data.open);
+
+function storyLead(blocks: readonly StoryBlock[]): string {
+  return lead(blocks);
+}
+---
+
+<Base title={site.data.title} description={site.data.description} current="home">
+  <section class="hero" id="idea" aria-labelledby="thesis">
+    <div class="scanline" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-top">
+        <p class="index">01</p>
+        <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 6 V42 M6 24 H42" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+          <rect x="16" y="16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
+        </svg>
+      </div>
+      <h1 class="thesis" id="thesis">{site.data.thesis}</h1>
+      <p class="prose">{site.data.observed}</p>
+      <div class="callout">
+        <p class="callout-line">{site.data.remediated}</p>
+        <p>{site.data.remediatedBody}</p>
+      </div>
+      <p class="prose">{site.data.called}</p>
+      <p class="prose">{site.data.bridge}</p>
+      <p class="credit">
+        <a href={credit.data.href}>{site.data.name}</a>{' '}{site.data.credit}
+      </p>
+      <ul class="counts">
+        {
+          roles.map((role) => (
+            <li>
+              <span class="count-n">{botsInRole(bots, role.id).length}</span>
+              <span class="count-l">{role.data.short}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Section n={2} title="The plot" id="plot">
+    <FleetMap bots={bots} roles={roles} site={site} />
+  </Section>
+
+  <Section n={3} title="The loop" id="loop">
+    <ol class="steps">
+      {
+        steps.map((step) => (
+          <li>
+            <h3>{step.data.title}</h3>
+            <p>{step.data.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </Section>
+
+  <Section n={4} title="The day" id="day">
+    <ol class="day">
+      {
+        rhythm.map((item) => (
+          <li>
+            <h3>{item.data.title}</h3>
+            <p>{item.data.body}</p>
+            {item.data.anchor && item.data.anchorLabel && (
+              <p>
+                <a href={`#${item.data.anchor}`}>{item.data.anchorLabel}</a>
+              </p>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+  </Section>
+
+  <Section n={5} title="Rules" id="rules">
+    <div class="rule-list">
+      {
+        rules.map((rule) => {
+          const linked = rule.data.artifact ? requireArtifact(artifacts, rule.data.artifact) : undefined;
+          return (
+            <article class="rule" id={rule.id}>
+              <h3>{rule.data.title}</h3>
+              <p>{rule.data.body}</p>
+              {rule.data.showGate && (
+                <>
+                  <p>On the gate: {gatedNames}.</p>
+                  <p>
+                    {openLabel}: {openNames}.
+                  </p>
+                </>
+              )}
+              {linked && (
+                <p>
+                  <a href={linked.data.href}>{linked.data.label}</a>
+                </p>
+              )}
+            </article>
+          );
+        })
+      }
+    </div>
+  </Section>
+
+  <Section n={6} title="Roster" id="roster">
+    <p class="lede">{bots.length} on the board.</p>
+    <Roster bots={bots} roles={roles} />
+  </Section>
+
+  <Section n={7} title="Stories" id="stories">
+    <ul class="story-list">
+      {
+        stories.map((story) => (
+          <li class="story-card">
+            <p class="index">{story.data.kicker}</p>
+            <h3>
+              <a href={`/stories/${story.id}`}>{story.data.title}</a>
+            </h3>
+            <p>
+              {story.data.datetime ? (
+                <time datetime={story.data.datetime}>{story.data.when}</time>
+              ) : (
+                <time>{story.data.when}</time>
+              )}
+            </p>
+            <p>{storyLead(story.data.blocks as readonly StoryBlock[])}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section n={8} title="Public record" id="record">
+    <ul class="record">
+      {
+        artifacts.map((artifact) => (
+          <li>
+            <a href={artifact.data.href}>{artifact.data.label}</a>
+            <p>{artifact.data.detail}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+</Base>

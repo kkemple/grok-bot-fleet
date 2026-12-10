@@ -1,0 +1,5 @@
+{
+  "title": "Who reports",
+  "body": "Signal runs the morning X digest and drafts. Echo watches third-party mentions. Steward digests the public RFP repo. Astra scouts research around his physics work. Dr eggbot builds and manages the bots and does not ship product work.",
+  "order": 4
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Paper signals",
+  "kicker": "The journal uses the same gate as code",
+  "when": "Early December 2026",
+  "datetime": "2026-12",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Kurt asked vex to have astro build a private, password-gated visualization site for his trading system's paper signals."
+    },
+    {
+      "type": "p",
+      "text": "Ledger runs the system as paper signals only. Astro built the site. Arbiter passed it before it merged."
+    },
+    {
+      "type": "p",
+      "text": "Kurt then picked a stricter loop. Each weekday paper run, ledger writes the journal and opens a PR. That PR merges only if the required checks pass, so a data update goes through the same gate as code."
+    }
+  ],
+  "links": [],
+  "order": 4
+}

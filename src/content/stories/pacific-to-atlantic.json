@@ -1,0 +1,41 @@
+{
+  "title": "Pacific to Atlantic",
+  "kicker": "Shipped the same day",
+  "when": "Departs May 2027",
+  "datetime": "2027-05",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Kurt asked for a public Astro site for his cross-country motorcycle trip, San Francisco to Virginia Beach."
+    },
+    {
+      "type": "p",
+      "text": "Vex sent astro the brief, with a hard split between what is public and what stays off the site."
+    },
+    {
+      "type": "p",
+      "text": "Astro built it. It shipped the same day, after arbiter passed it."
+    },
+    {
+      "type": "p",
+      "text": "Over the next day Kurt asked for more. Each ask was its own PR, and arbiter passed it before it merged."
+    },
+    {
+      "type": "list",
+      "label": "Asks",
+      "items": [
+        "Route miles",
+        "Fuel stops and the bike spec",
+        "A theme of its own",
+        "A rebuild of the public page",
+        "Dropping a timeline step"
+      ]
+    },
+    {
+      "type": "p",
+      "text": "The public record is the trip name, 3,116 miles on I-80 and I-70, city stops, work weeks in Denver and Louisville, a May 2027 departure, and a 2026 Harley Super Glide."
+    }
+  ],
+  "links": ["pacific-repo", "pacific-site"],
+  "order": 1
+}

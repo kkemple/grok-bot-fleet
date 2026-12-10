@@ -1,0 +1,5 @@
+{
+  "title": "Status notes",
+  "body": "After a routine run, a bot with a routine overwrites its own short note: when it ran, what it did, and what is waiting on Kurt, or quiet. Each bot writes only its own note. Nobody edits another bot's note. Vex reads them for the morning briefing.",
+  "order": 5
+}

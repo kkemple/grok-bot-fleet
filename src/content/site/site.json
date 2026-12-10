@@ -1,0 +1,21 @@
+{
+  "title": "Fleet",
+  "description": "How Kurt Kemple runs his Grok Bots.",
+  "thesis": "Reliability comes from iteration against an authoritative standard, not from prediction.",
+  "observed": "Most teams over-invest in imagined risk and under-invest in observed risk.",
+  "remediated": "Remediated is not resolved.",
+  "remediatedBody": "Fixing the incident is not the finish line. The value is turning the failure into tests, types, specs, evals, proofs, constraints the next pass has to satisfy.",
+  "called": "Kurt calls this closing the feedback loop.",
+  "bridge": "The fleet is a set of specialized, single-job bots, not one general assistant. The loop is the point, not the chatbot.",
+  "human": "Kurt",
+  "humanRole": "upstream",
+  "name": "Kurt Kemple",
+  "credit": "runs this fleet. Head of DevEx, author of Effective DevRel, independent researcher.",
+  "creditLink": "site",
+  "closing": "The teams that win will be the ones collapsing the time between issue and resolution.",
+  "ask": "ask",
+  "pass": "pass",
+  "fail": "fail",
+  "open": "not gated",
+  "dispatchLabel": "dispatch"
+}

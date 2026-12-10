@@ -1,0 +1,5 @@
+{
+  "title": "Pass",
+  "body": "A pass on an exact commit is the merge go-ahead. If the commit moves, there is no go-ahead.",
+  "order": 4
+}

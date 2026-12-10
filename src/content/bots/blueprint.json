@@ -1,0 +1,14 @@
+{
+  "name": "blueprint",
+  "role": "curators",
+  "job": "Designs and road-tests tutorials and workshops, then hands back a revised draft.",
+  "never": [
+    "Publishes, posts, or opens public PRs.",
+    "Builds websites or apps, or sends work to arbiter."
+  ],
+  "wake": "On demand. No standing routine.",
+  "gate": "none",
+  "gateNote": "explicit",
+  "dispatch": false,
+  "order": 2
+}
